@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة حلبسة - مدرسين الثانوية العامة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #8fa7ff 0%, #5b4ae2 40%, #2c1c69 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* خلفية جزيئات متحركة */
+        .particles {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 14s linear infinite;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(120px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* أيقونات عائمة */
+        .floating-icons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 3em;
+            opacity: 0.15;
+            animation: floatIcon 20s infinite ease-in-out;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-50px) rotate(10deg);
+            }
+            50% {
+                transform: translateY(-100px) rotate(-10deg);
+            }
+            75% {
+                transform: translateY(-50px) rotate(5deg);
+            }
+        }
+
+        /* موجات متحركة في الخلفية */
+        .waves {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: wave 15s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            animation-duration: 20s;
+            opacity: 0.5;
+        }
+
+        @keyframes wave {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.9s ease;
+            position: relative;
+        }
+
+        header::before {
+            content: '✨';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4em;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: translateX(-50%) scale(1.2);
+            }
+        }
+
+        header h1 {
+            font-size: 3em;
+            font-weight: 800;
+            text-shadow: 0 12px 30px rgba(0, 0, 0, 0.35),
+                         0 0 40px rgba(255, 255, 255, 0.2);
+            margin-bottom: 10px;
+            letter-spacing: 1.5px;
+            background: linear-gradient(45deg, #fff, #ffd700, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.9;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* فلاتر المواد */
+        .subjects-filter {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            padding: 20px;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .filter-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(106, 139, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #6a8bff, #c183ff);
+            box-shadow: 0 12px 30px rgba(106, 139, 255, 0.6);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .filter-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            padding: 15px;
+        }
+
+        .teacher-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            box-shadow: 0 25px 65px rgba(6, 5, 47, 0.35);
+            backdrop-filter: blur(12px);
+            transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        box-shadow 0.45s ease, border 0.45s ease, opacity 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            padding: 25px 25px 40px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            animation: cardAppear 0.8s ease backwards;
+        }
+
+        .teacher-card.hidden {
+            display: none;
+        }
+
+        .teacher-card:nth-child(1) { animation-delay: 0.1s; }
+        .teacher-card:nth-child(2) { animation-delay: 0.15s; }
+        .teacher-card:nth-child(3) { animation-delay: 0.2s; }
+        .teacher-card:nth-child(4) { animation-delay: 0.25s; }
+        .teacher-card:nth-child(5) { animation-delay: 0.3s; }
+        .teacher-card:nth-child(6) { animation-delay: 0.35s; }
+        .teacher-card:nth-child(7) { animation-delay: 0.4s; }
+        .teacher-card:nth-child(8) { animation-delay: 0.45s; }
+        .teacher-card:nth-child(9) { animation-delay: 0.5s; }
+        .teacher-card:nth-child(10) { animation-delay: 0.55s; }
+        .teacher-card:nth-child(11) { animation-delay: 0.6s; }
+        .teacher-card:nth-child(12) { animation-delay: 0.65s; }
+        .teacher-card:nth-child(13) { animation-delay: 0.7s; }
+        .teacher-card:nth-child(14) { animation-delay: 0.75s; }
+        .teacher-card:nth-child(15) { animation-delay: 0.8s; }
+        .teacher-card:nth-child(16) { animation-delay: 0.85s; }
+        .teacher-card:nth-child(17) { animation-delay: 0.9s; }
+        .teacher-card:nth-child(18) { animation-delay: 0.95s; }
+        .teacher-card:nth-child(19) { animation-delay: 1s; }
+        .teacher-card:nth-child(20) { animation-delay: 1.05s; }
+        .teacher-card:nth-child(21) { animation-delay: 1.1s; }
+        .teacher-card:nth-child(22) { animation-delay: 1.15s; }
+        .teacher-card:nth-child(23) { animation-delay: 1.2s; }
+        .teacher-card:nth-child(24) { animation-delay: 1.25s; }
+        .teacher-card:nth-child(25) { animation-delay: 1.3s; }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .teacher-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            z-index: 0;
+        }
+
+        .teacher-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-15px) scale(1.02) rotateY(2deg);
+            box-shadow: 0 35px 85px rgba(58, 47, 138, 0.45),
+                        0 0 40px rgba(138, 127, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .teacher-card:hover::before {
+            opacity: 1;
+        }
+
+        .teacher-card:hover::after {
+            top: 150%;
+            left: 150%;
+        }
+
+        .teacher-image-wrapper {
+            width: 100%;
+            padding: 25px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04));
+            box-shadow: inset 0 10px 25px rgba(255, 255, 255, 0.12),
+                        inset 0 -10px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .teacher-card:hover .teacher-image-wrapper {
+            box-shadow: inset 0 10px 35px rgba(255, 255, 255, 0.2),
+                        inset 0 -10px 35px rgba(0, 0, 0, 0.15),
+                        0 0 30px rgba(138, 127, 255, 0.4);
+        }
+
+        .teacher-image {
+            width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            display: block;
+            border-radius: 18px;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .teacher-card:hover .teacher-image {
+            transform: scale(1.05) rotate(1deg);
+            filter: brightness(1.1) drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        .subject-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: linear-gradient(135deg, #f8d34c, #ff8c42);
+            color: #2b1c4c;
+            padding: 10px 25px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 1em;
+            box-shadow: 0 12px 25px rgba(255, 193, 7, 0.35);
+            animation: badgeBounce 2s infinite;
+            z-index: 2;
+        }
+
+        @keyframes badgeBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .teacher-info {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .teacher-name {
+            font-size: 1.8em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #fff, #a8d5ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .teacher-card:hover .teacher-name {
+            transform: scale(1.05);
+            text-shadow: 0 5px 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .teacher-subject {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            opacity: 0.85;
+            transition: all 0.3s ease;
+        }
+
+        .teacher-card:hover .teacher-subject {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .visit-platform-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #6a8bff, #c183ff);
+            color: white;
+            font-weight: 700;
+            font-size: 1em;
+            box-shadow: 0 12px 30px rgba(106, 139, 255, 0.45);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visit-platform-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .teacher-card:hover .visit-platform-btn::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .teacher-card:hover .visit-platform-btn {
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 16px 40px rgba(106, 139, 255, 0.65);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 18px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+            font-size: 1.1em;
+            font-weight: 600;
+            animation: fadeInUp 1s ease 1.8s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            animation: footerShine 4s linear infinite;
+        }
+
+        @keyframes footerShine {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        footer strong {
+            background: linear-gradient(135deg, #ffdf6b, #ffc371);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* نجوم لامعة */
+        .star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            animation: starTwinkle 3s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            .teacher-name {
+                font-size: 1.5em;
+            }
+
+            .teacher-card {
+                padding: 20px;
+            }
+
+            .teacher-image-wrapper {
+                padding: 18px;
+            }
+
+            .floating-icon {
+                font-size: 2em;
+            }
+
+            .teachers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .subjects-filter {
+                gap: 10px;
+            }
+
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- جزيئات الخلفية -->
+    <div class="particles" id="particles"></div>
+
+    <!-- أيقونات عائمة -->
+    <div class="floating-icons" id="floatingIcons"></div>
+
+    <!-- موجات -->
+    <div class="waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- نجوم -->
+    <div id="stars"></div>
+
+    <div class="container">
+        <header>
+            <h1>منصة حلبسة للتعرف على مدرسين الثانوية العامة</h1>
+            <p>اختر المدرس المفضل واضغط على صورته للوصول إلى منصته التعليمية مباشرةً</p>
+        </header>
+
+        <!-- فلاتر المواد -->
+        <div class="subjects-filter">
+            <button class="filter-btn active" data-subject="all"><span>🌟 الكل</span></button>
+            <button class="filter-btn" data-subject="كيمياء"><span>🧪 كيمياء</span></button>
+            <button class="filter-btn" data-subject="أحياء"><span>🧬 أحياء</span></button>
+            <button class="filter-btn" data-subject="فيزياء"><span>⚡ فيزياء</span></button>
+            <button class="filter-btn" data-subject="عربي"><span>📚 عربي</span></button>
+            <button class="filter-btn" data-subject="إنجليزي"><span>🌍 إنجليزي</span></button>
+            <button class="filter-btn" data-subject="رياضيات"><span>🔢 رياضيات</span></button>
+            <button class="filter-btn" data-subject="جغرافيا"><span>🌏 جغرافيا</span></button>
+            <button class="filter-btn" data-subject="تاريخ"><span>📜 تاريخ</span></button>
+            <button class="filter-btn" data-subject="فلسفة"><span>🧠 فلسفة</span></button>
+        </div>
+
+        <div class="teachers-grid">
+            <!-- خالد صقر -->
+            <a class="teacher-card" data-subject="كيمياء" href="https://khaled-sakr.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🧪 كيمياء</span>
+                    <img src="https://khaled-sakr.com/static/media/mrkhaled-hero-image.325fad929423073c714b.webp" alt="خالد صقر" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">خالد صقر</h2>
+                    <p class="teacher-subject">مدرس الكيمياء</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- أحمد الجوهري -->
+            <a class="teacher-card" data-subject="أحياء" href="https://ahmed-elgohary.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🧬 أحياء</span>
+                    <img src="https://ahmed-elgohary.com/static/media/hero_section_image.210d06e192632d4eb871.webp" alt="أحمد الجوهري" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">أحمد الجوهري</h2>
+                    <p class="teacher-subject">مدرس الأحياء</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- حسن ماهر -->
+            <a class="teacher-card" data-subject="فيزياء" href="https://hassanmaher.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">⚡ فيزياء</span>
+                    <img src="https://yt3.googleusercontent.com/aT1aSqA9WbgB-Nng_eJBaTBn8DjMHk4mnRWRpyREWTxry0Hcad617tW1SqFLUTb9Bba9OM-z=s900-c-k-c0x00ffffff-no-rj" alt="حسن ماهر" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">حسن ماهر</h2>
+                    <p class="teacher-subject">مدرس الفيزياء</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- محمد أيمن -->
+            <a class="teacher-card" data-subject="أحياء" href="https://mohammed-ayman.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🧬 أحياء</span>
+                    <img src="https://mohammed-ayman.com/static/media/aymanHomePage.86ad748ab3f3809ad288.png" alt="محمد أيمن" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">محمد أيمن</h2>
+                    <p class="teacher-subject">مدرس الأحياء</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- محمد صلاح (عربي) -->
+            <a class="teacher-card" data-subject="عربي" href="https://bassthalk.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">📚 عربي</span>
+                    <img src="https://i.servimg.com/u/f95/19/48/52/11/crkfbt10.png" alt="محمد صلاح" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">محمد صلاح</h2>
+                    <p class="teacher-subject">مدرس اللغة العربية</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- محمد عبدالمعبود -->
+            <a class="teacher-card" data-subject="فيزياء" href="https://abdelmaaboud.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">⚡ فيزياء</span>
+                    <img src="https://yt3.googleusercontent.com/ytc/AIdro_ljVUgpcQpDaqUpWC1InEXY6ez0g7N74i4Zrym33dGWD7w=s900-c-k-c0x00ffffff-no-rj" alt="محمد عبدالمعبود" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">محمد عبدالمعبود</h2>
+                    <p class="teacher-subject">مدرس الفيزياء</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- عبدالحميد حامد -->
+            <a class="teacher-card" data-subject="إنجليزي" href="https://fullmark-en.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🌍 إنجليزي</span>
+                    <img src="https://fullmark-en.com/static/media/heroSection_image.c52ce175e4466d79987c.png" alt="عبدالحميد حامد" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">عبدالحميد حامد</h2>
+                    <p class="teacher-subject">مدرس اللغة الإنجليزية</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- محمود مجدي -->
+            <a class="teacher-card" data-subject="فيزياء" href="https://mahmoud-magdy.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">⚡ فيزياء</span>
+                    <img src="https://mahmoud-magdy.com/static/media/MagdyImage.ab6042b951be2cb6297e.png" alt="محمود مجدي" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">محمود مجدي</h2>
+                    <p class="teacher-subject">مدرس الفيزياء</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- رضا الفاروق -->
+            <a class="teacher-card" data-subject="عربي" href="https://mrredaelfarouk.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">📚 عربي</span>
+                    <img src="https://mrredaelfarouk.com/storage/uploads/website/1723904748_yCL9UA.png" alt="رضا الفاروق" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">رضا الفاروق</h2>
+                    <p class="teacher-subject">مدرس اللغة العربية</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- ماجد إمام -->
+            <a class="teacher-card" data-subject="أحياء" href="https://magedemam.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🧬 أحياء</span>
+                    <img src="https://magedemam.com/static/media/magedHeroDark.030613c8f25048db24a9.webp" alt="ماجد إمام" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">ماجد إمام</h2>
+                    <p class="teacher-subject">مدرس الأحياء</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- حميدة أحمد -->
+            <a class="teacher-card" data-subject="أحياء" href="https://hamidaacademy.com/home-2" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🧬 أحياء</span>
+                    <img src="https://yt3.googleusercontent.com/UIctohGmWR6RD8MIGoJeD3A_uidbTsogQbs10hVEyYK5dJakCaH834LNVRTbvqScHIsLAhqB=s160-c-k-c0x00ffffff-no-rj" alt="حميدة أحمد" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">حميدة أحمد</h2>
+                    <p class="teacher-subject">مدرس الأحياء</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- محمد عبدالجواد -->
+            <a class="teacher-card" data-subject="كيمياء" href="https://magacademy.co/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🧪 كيمياء</span>
+                    <img src="https://backend.eduvalu.com/uploads/teachers/TEACHER-3757193/c78ffbf64a791da67752132a9aaf7c8f127fc4f4.jpeg" alt="محمد عبدالجواد" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">محمد عبدالجواد</h2>
+                    <p class="teacher-subject">مدرس الكيمياء</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- محمد صلاح (إنجليزي) -->
+            <a class="teacher-card" data-subject="إنجليزي" href="https://kayan-edu.net/teachers/84" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🌍 إنجليزي</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxqYpCdO5O3DGXmmIfXYdGHyaqFUj485eplQ&s" alt="محمد صلاح" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">محمد صلاح</h2>
+                    <p class="teacher-subject">مدرس اللغة الإنجليزية</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- محمد رضوان (إنجلشاوي) -->
+            <a class="teacher-card" data-subject="إنجليزي" href="https://www.mrenglishawy.com/ar/dashboard" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🌍 إنجليزي</span>
+                    <img src="https://yt3.googleusercontent.com/0o7hT_pd04b-4ju9kxEqvhxjM9etEtJWnUwld5iuQM0xkpPrIl0baObVeRnR2bY0uaiuBoNN=s900-c-k-c0x00ffffff-no-rj" alt="محمد رضوان" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">محمد رضوان (إنجلشاوي)</h2>
+                    <p class="teacher-subject">مدرس اللغة الإنجليزية</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- حسام خليل -->
+            <a class="teacher-card" data-subject="فيزياء" href="https://hossamkhalil.online/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">⚡ فيزياء</span>
+                    <img src="https://hossamkhalil.online/img/c3.21a0b369.png" alt="حسام خليل" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">حسام خليل</h2>
+                    <p class="teacher-subject">مدرس الفيزياء</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- أحمد عصام -->
+            <a class="teacher-card" data-subject="رياضيات" href="https://mrahmedessam.online/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🔢 رياضيات</span>
+                    <img src="https://mrahmedessam.online/images/essam-light.png" alt="أحمد عصام" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">أحمد عصام</h2>
+                    <p class="teacher-subject">مدرس الرياضيات</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- محمد سعد -->
+            <a class="teacher-card" data-subject="رياضيات" href="https://mr-mohammedsaad.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🔢 رياضيات</span>
+                    <img src="https://mr-mohammedsaad.com/images/Mohamedsaad.png" alt="محمد سعد" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">محمد سعد</h2>
+                    <p class="teacher-subject">مدرس الرياضيات</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- إسلام الصعيدي (جغرافيا) -->
+            <a class="teacher-card" data-subject="جغرافيا" href="https://eslamelseady.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🌏 جغرافيا</span>
+                    <img src="https://eslamelseady.com/front/img/about4.png" alt="إسلام الصعيدي" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">إسلام الصعيدي</h2>
+                    <p class="teacher-subject">مدرس الجغرافيا</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- إسلام الصعيدي (رياضيات) -->
+            <a class="teacher-card" data-subject="رياضيات" href="https://edu-lens.com/teacher/%D8%A7%D8%B3%D9%84%D8%A7%D9%85-%D8%A7%D9%84%D8%B5%D8%B9%D9%8A%D8%AF%D9%8A" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🔢 رياضيات</span>
+                    <img src="https://edu-lens.com/images/teachers/-59eslam%20els3edy.jpg" alt="إسلام الصعيدي" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">إسلام الصعيدي</h2>
+                    <p class="teacher-subject">مدرس الرياضيات</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- كيرلس القص -->
+            <a class="teacher-card" data-subject="فيزياء" href="https://www.doctorinphysics.com/login" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">⚡ فيزياء</span>
+                    <img src="https://yt3.googleusercontent.com/qDs6fv6_GrV7nfAIGF4avazwLjYp8eCMME4RyYMXRL-Ctav3_nZYraz1JsV0wd18mbD4IoKxmg=s900-c-k-c0x00ffffff-no-rj" alt="كيرلس القص" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">كيرلس القص</h2>
+                    <p class="teacher-subject">مدرس الفيزياء</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- أحمد عادل -->
+            <a class="teacher-card" data-subject="تاريخ" href="https://mr-ahmed-adel.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">📜 تاريخ</span>
+                    <img src="https://yt3.googleusercontent.com/qvsTvSic0B36_MEQ9-ZkeaudcWHRJPkMxA_Y-Wz4rhjki1y_4qBYSV4SXVeq3MSzLbhZkQrptQ=s160-c-k-c0x00ffffff-no-rj" alt="أحمد عادل" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">أحمد عادل</h2>
+                    <p class="teacher-subject">مدرس التاريخ</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- إبراهيم البحيري -->
+            <a class="teacher-card" data-subject="تاريخ" href="https://elkhidiwy.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">📜 تاريخ</span>
+                    <img src="https://elkhidiwy.com/front/img/about2.png" alt="إبراهيم البحيري" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">إبراهيم البحيري</h2>
+                    <p class="teacher-subject">مدرس التاريخ</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- أسامة الجابري -->
+            <a class="teacher-card" data-subject="فلسفة" href="https://osamaelgabry.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🧠 فلسفة</span>
+                    <img src="https://yt3.googleusercontent.com/URj6x_fCfS626nTCCdw1AkG-81MCojidBmBFrePzsDVt_5IS5R7jgHO8kzoX1TZ_Pgz33MeLtIU=s160-c-k-c0x00ffffff-no-rj" alt="أسامة الجابري" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">أسامة الجابري</h2>
+                    <p class="teacher-subject">علم النفس والفلسفة</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- محمد ناصر -->
+            <a class="teacher-card" data-subject="جغرافيا" href="https://mrmohamednasser.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">🌏 جغرافيا</span>
+                    <img src="https://mrmohamednasser.com/_next/image?url=%2FMrMohamedNasser.png&w=1200&q=75" alt="محمد ناصر" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">محمد ناصر</h2>
+                    <p class="teacher-subject">مدرس الجغرافيا</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+
+            <!-- محمد طارق -->
+            <a class="teacher-card" data-subject="عربي" href="https://www.elqaiser.com/" target="_blank" rel="noopener">
+                <div class="teacher-image-wrapper">
+                    <span class="subject-badge">📚 عربي</span>
+                    <img src="https://scontent.fcai19-4.fna.fbcdn.net/v/t39.30808-6/526853383_1241812374626393_1669913693049230178_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=i-N9WXSULEQQ7kNvwHQegoG&_nc_oc=AdkVNwVLRwZZ945mgQZcNpAvh2oJpUP1azSw75LeSCaUYslmeBI6wIDWFL4IKdPNoFg&_nc_zt=23&_nc_ht=scontent.fcai19-4.fna&_nc_gid=20dF1VR1GlS3jh83BDtU0Q&oh=00_AffUZdtTxoGaRFeG-_uXhIw1LSQHF_IYVH7_MlMxaAe4rQ&oe=690ABFF1" alt="محمد طارق" class="teacher-image">
+                </div>
+                <div class="teacher-info">
+                    <h2 class="teacher-name">محمد طارق</h2>
+                    <p class="teacher-subject">مدرس اللغة العربية</p>
+                    <span class="visit-platform-btn">زيارة المنصة 🚀</span>
+                </div>
+            </a>
+        </div>
+
+        <footer>
+            <p><strong>منصة حلبسة</strong> - جميع الحقوق محفوظة © 2024</p>
+        </footer>
+    </div>
+
+    <script>
+        // توليد جزيئات الخلفية
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 80;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.bottom = Math.random() * -100 + 'vh';
+            particle.style.animationDelay = (Math.random() * 10) + 's';
+            particle.style.animationDuration = (Math.random() * 12 + 10) + 's';
+            particle.style.width = particle.style.height = (Math.random() * 3 + 2) + 'px';
+            particlesContainer.appendChild(particle);
+        }
+
+        // أيقونات عائمة
+        const floatingIconsContainer = document.getElementById('floatingIcons');
+        const icons = ['📚', '✏️', '🎓', '📖', '🔬', '🧪', '⚗️', '🧬', '⚡', '🌟', '🌍', '📝', '🔢', '🌏', '📜', '🧠'];
+        
+        for (let i = 0; i < 15; i++) {
+            const icon = document.createElement('div');
+            icon.className = 'floating-icon';
+            icon.textContent = icons[Math.floor(Math.random() * icons.length)];
+            icon.style.left = Math.random() * 100 + '%';
+            icon.style.top = Math.random() * 100 + '%';
+            icon.style.animationDelay = Math.random() * 5 + 's';
+            icon.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            floatingIconsContainer.appendChild(icon);
+        }
+
+        // نجوم لامعة
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // نظام الفلترة
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const teacherCards = document.querySelectorAll('.teacher-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // إزالة active من جميع الأزرار
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // إضافة active للزر المضغوط
+                btn.classList.add('active');
+
+                const selectedSubject = btn.getAttribute('data-subject');
+
+                teacherCards.forEach(card => {
+                    const cardSubject = card.getAttribute('data-subject');
+                    
+                    if (selectedSubject === 'all' || cardSubject === selectedSubject) {
+                        card.classList.remove('hidden');
+                        // إعادة تشغيل الأنيمشن
+                        card.style.animation = 'none';
+                        setTimeout(() => {
+                            card.style.animation = '';
+                        }, 10);
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                console.log(`🔍 تم الفلترة حسب: ${selectedSubject === 'all' ? 'جميع المواد' : selectedSubject}`);
+            });
+        });
+
+        console.log('🎓 منصة حلبسة: 25 مدرس متاح الآن! 🚀');
+        console.log('✨ نظام الفلترة حسب المادة جاهز!');
+        console.log('📋 القائمة الكاملة حسب المادة:');
+        console.log('🧪 كيمياء (2): خالد صقر، محمد عبدالجواد');
+        console.log('🧬 أحياء (4): أحمد الجوهري، محمد أيمن، ماجد إمام، حميدة أحمد');
+        console.log('⚡ فيزياء (5): حسن ماهر، محمد عبدالمعبود، محمود مجدي، حسام خليل، كيرلس القص');
+        console.log('📚 عربي (3): محمد صلاح، رضا الفاروق، محمد طارق');
+        console.log('🌍 إنجليزي (3): عبدالحميد حامد، محمد صلاح، محمد رضوان');
+        console.log('🔢 رياضيات (3): أحمد عصام، محمد سعد، إسلام الصعيدي');
+        console.log('🌏 جغرافيا (2): إسلام الصعيدي، محمد ناصر');
+        console.log('📜 تاريخ (2): أحمد عادل، إبراهيم البحيري');
+        console.log('🧠 فلسفة (1): أسامة الجابري');
+    </script>
+</body>
+</html>
